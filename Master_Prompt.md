@@ -1,20 +1,16 @@
-# Standard Master Prompt — AWS EKS Retail Store DevOps Platform
+Standard Master Prompt — AWS EKS Retail Store DevOps Platform
+How to Use This Master Prompt
 
-## How to Use This Master Prompt
+This document provides a single, copy-paste-ready Standard Master Prompt distilled from a full technical audit of the 21-module AWS EKS Retail Store DevOps reference implementation (retail-store-sample-app v1.3.0). It instructs an AI engineering agent (or platform engineer) to build a clean, DRY, hardened, reproducible version of the entire platform — without duplicating 21 tutorial folders and without reproducing upstream bugs, drift, or secret leaks.
 
-This document provides a single, copy-paste-ready **Standard Master Prompt** distilled from a full technical audit of the 21-module AWS EKS Retail Store DevOps reference implementation (`retail-store-sample-app` v1.3.0). It instructs an AI engineering agent (or platform engineer) to build a clean, DRY, hardened, reproducible version of the entire platform — **without** duplicating 21 tutorial folders and **without** reproducing upstream bugs, drift, or secret leaks.
+Choose an environment profile before pasting the prompt:
+low-cost — Learning / sandbox / ephemeral lab (1 NAT GW, t3.small/t3.large Spot-friendly compute, single-AZ RDS/Redis, minReplicas: 1, ScheduleAnyway, minimal observability retention, daily teardown target ~$30–50 total).
+production — High-availability, security-hardened baseline (3 NAT GWs across AZs, private EKS API, KMS CMKs, On-Demand multi-AZ data plane, Redis TLS + AUTH, SQS DLQ + KMS, minReplicas: 3, zone DoNotSchedule, PDBs enabled, scoped IAM, TLS/SSO/RBAC on AMG & ArgoCD).
+Replace every <PLACEHOLDER> in Section 2 before executing, or let the agent pause at Phase 0 and interview you for any unset values.
+Copy everything inside the outer 4-backtick markdown block below into a new agent session. The prompt enforces phase-by-phase gating — the agent must verify each phase's exit criteria before starting the next and must never run destructive AWS/K8s operations without explicit confirmation.
 
-1. **Choose an environment profile** before pasting the prompt:
-   - **`low-cost`** — Learning / sandbox / ephemeral lab (1 NAT GW, `t3.small`/`t3.large` Spot-friendly compute, single-AZ RDS/Redis, `minReplicas: 1`, `ScheduleAnyway`, minimal observability retention, daily teardown target ~$30–50 total).
-   - **`production`** — High-availability, security-hardened baseline (3 NAT GWs across AZs, private EKS API, KMS CMKs, On-Demand multi-AZ data plane, Redis TLS + AUTH, SQS DLQ + KMS, `minReplicas: 3`, zone `DoNotSchedule`, PDBs enabled, scoped IAM, TLS/SSO/RBAC on AMG & ArgoCD).
-2. **Replace every `<PLACEHOLDER>`** in Section 2 before executing, or let the agent pause at Phase 0 and interview you for any unset values.
-3. **Copy everything inside the outer 4-backtick `markdown` block below** into a new agent session. The prompt enforces **phase-by-phase gating** — the agent must verify each phase's exit criteria before starting the next and must never run destructive AWS/K8s operations without explicit confirmation.
+Security notice: Zero literal credentials, tokens, AWS account IDs, state bucket suffixes, personal emails, hosted domains, ACM certificate ARNs, RDS/Redis/SQS endpoints, or AMP workspace IDs are included below. Provide real values only at runtime via secure environment variables, AWS SSO/OIDC, or gitignored *.tfvars / secret managers.
 
-> **Security notice:** Zero literal credentials, tokens, AWS account IDs, state bucket suffixes, personal emails, hosted domains, ACM certificate ARNs, RDS/Redis/SQS endpoints, or AMP workspace IDs are included below. Provide real values only at runtime via secure environment variables, AWS SSO/OIDC, or gitignored `*.tfvars` / secret managers.
-
----
-
-````markdown
 # MASTER PROMPT: Build the AWS EKS Retail Store Microservices Platform (End-to-End IaC, K8s, Observability & GitOps)
 
 ## 1. Role, Objective & Execution Discipline
@@ -595,4 +591,3 @@ Every item below was verified in the reference repository. **Strictly enforce th
 | `AWS_Cost_Estimates_DevOps_Course_V5.md` | Unit rates, `$30–50` lab model, Spot savings, `$50` budget | Section 2.3, Phases 0 & 8 |
 | `docs/GIT-TROUBLESHOOTING-GUIDE.md`, `.gitignore`, `git-deploy.sh` | Git hygiene (replaces blind `git-deploy.sh`) | Section 1, Phase 0 & Section 7 |
 | *Previewed only (no source dirs):* `22` Gateway API, `23` Istio | Future roadmap (out of baseline scope) | Optional extension beyond Phase 8 |
-````
